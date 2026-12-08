@@ -11,14 +11,18 @@ const hubs = [
 async function seed() {
   try {
     await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 });
+    let inserted = 0;
     for (const hub of hubs) {
-      await Hub.updateOne(
+      const now = new Date();
+      // Seed missing hubs without resetting an existing hub's details or timestamps.
+      const result = await Hub.updateOne(
         { name: hub.name, city: hub.city },
-        { $set: hub },
-        { upsert: true, runValidators: true },
+        { $setOnInsert: { ...hub, createdAt: now, updatedAt: now } },
+        { upsert: true, runValidators: true, timestamps: false },
       );
+      inserted += result.upsertedCount;
     }
-    console.log('Seeded three hubs, including one closed hub.');
+    console.log(`Inserted ${inserted} missing seed hub(s).`);
   } catch (error) {
     console.error('Hub seed failed. Check MONGO_URI and database access.', error.name);
     process.exitCode = 1;

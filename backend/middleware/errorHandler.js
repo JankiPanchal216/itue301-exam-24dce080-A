@@ -1,5 +1,6 @@
 module.exports = function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
+  // Turn database errors into predictable JSON messages and HTTP status codes.
   if (error.name === 'ValidationError') {
     const details = Object.values(error.errors).map(item => item.message);
     return res.status(400).json({ success: false, message: 'Validation failed', details });

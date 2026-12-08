@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 module.exports = function validateParcel(req, res, next) {
+  // Check the booking fields before the route calls MongoDB.
   const { originHubId, destinationCity, weightKg, serviceType = 'standard' } = req.body || {};
   const details = [];
 
@@ -17,6 +18,7 @@ module.exports = function validateParcel(req, res, next) {
     return res.status(400).json({ success: false, message: 'Invalid parcel details', details });
   }
 
+  // Only pass the fields that a customer is allowed to set.
   req.booking = { originHubId, destinationCity: destinationCity.trim(), weightKg, serviceType };
   next();
 };

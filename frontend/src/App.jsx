@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import BookParcelPage from './pages/BookParcelPage';
 import MyParcelsPage from './pages/MyParcelsPage';
 
+// Download the agent page only when React renders the protected route.
 const AgentPanel = lazy(() => import('./pages/AgentPanel'));
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute requiredRole="agent" />}>
             <Route path="/agent" element={
+              // Show a loading message while the agent page downloads.
               <Suspense fallback={<p role="status">Loading agent tools…</p>}>
                 <AgentPanel />
               </Suspense>

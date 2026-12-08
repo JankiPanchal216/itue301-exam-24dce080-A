@@ -25,7 +25,7 @@ npm run seed
 npm start
 ```
 
-The seed upserts Ahmedabad Central, Vadodara Junction, and Surat South. Surat South starts closed. Reseeding restores the original operational flags, so restart the API after reseeding if its hub cache is already warm.
+The seed inserts missing exam hubs. Surat South starts closed when first inserted. Existing hub details and operational flags are preserved. If a running API has already cached the hub list, the new entries appear after its cache expires or the API restarts.
 
 ### Frontend
 
@@ -126,7 +126,9 @@ Publish durable jobs to a shared queue for workers to retry. Keeping cache and j
 
 The production build passed. The API passed 11 command-line HTTP checks for authorization, validation, and JSON errors without a MongoDB connection. Model assertions also covered the physical collection names, parcel index, and representative field rules. The listener check measured about two seconds between start and done. A separate Chrome test used a fixture for auth and API responses to verify routing, client-side filtering, and the cancellation update. Browser fixture data is confined to the test.
 
-No SwiftParcel MongoDB instance was reachable and the portable server download timed out. The saved-data paths, cache measurements, and booking response versus notification log order still require a live MongoDB test. The CLI logs are in `evidence/api-middleware-cli.txt` and `evidence/agent-network-cli.txt`.
+The latest Atlas check loaded the existing backend environment. Node's SRV lookup failed. A process-local Windows DNS retry reached Atlas, which rejected authentication with error 8000. No database was selected, and the current URI defaults to `test`. The app expects `swiftparcel`.
+
+Vite returned HTTP 200, and the production rebuild reproduced the 420-byte AgentPanel chunk. Chrome checks used API fixtures for the ₹135 estimate, loading, error and expired-session handling, filtering, and cancellation without a second GET. A separate Express run used in-memory persistence fixtures to exercise all eight routes, verify cache invalidation and notification order, and confirm that cross-origin clients can read a malformed-JSON 400 response. Atlas-backed verification and Postman timings are pending. The original CLI logs are in `evidence/api-middleware-cli.txt` and `evidence/agent-network-cli.txt`.
 
 | Required report evidence | Status |
 | --- | --- |

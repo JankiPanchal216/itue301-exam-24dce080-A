@@ -5,6 +5,7 @@ const empty = { customer: null, token: null, role: null };
 const storageKey = 'swiftparcel-auth';
 
 function readSession() {
+  // Restore sign-in details when the current browser tab reloads.
   try {
     return JSON.parse(sessionStorage.getItem(storageKey)) || empty;
   } catch {
@@ -13,6 +14,7 @@ function readSession() {
 }
 
 export function AuthProvider({ children }) {
+  // Share the signed-in customer, token, and role across pages.
   const [auth, setAuth] = useState(readSession);
 
   const login = useCallback((customer, token) => {
@@ -21,6 +23,7 @@ export function AuthProvider({ children }) {
     setAuth(session);
   }, []);
 
+  // Clear the saved session and update every component using this context.
   const logout = useCallback(() => {
     sessionStorage.removeItem(storageKey);
     setAuth(empty);

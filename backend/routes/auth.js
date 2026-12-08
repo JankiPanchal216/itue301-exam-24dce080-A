@@ -6,6 +6,7 @@ const Customer = require('../models/Customer');
 const router = express.Router();
 
 function publicCustomer({ id, name, email, phone, role }) {
+  // Return only the fields the frontend needs, keeping the hash private.
   return { id, name, email, phone, role };
 }
 
@@ -19,6 +20,7 @@ router.post('/register', async (req, res) => {
     return res.status(400).json({ success: false, message: 'Enter a name, email and password (up to 72 bytes)' });
   }
 
+  // Save a bcrypt hash and let the schema assign the default customer role.
   const customer = await Customer.create({
     name, email, phone, password: await bcrypt.hash(password, 10),
   });
@@ -32,11 +34,13 @@ router.post('/login', async (req, res) => {
     return res.status(400).json({ success: false, message: 'Enter an email and password' });
   }
 
+  // Read the hidden hash for login so bcrypt can compare it with the password entered.
   const customer = await Customer.findOne({ email: email.trim().toLowerCase() }).select('+password');
   if (!customer || !await bcrypt.compare(password, customer.password)) {
     return res.status(401).json({ success: false, message: 'Incorrect email or password' });
   }
 
+  // Sign a one-hour token so protected routes can verify the caller's ID and role.
   const token = jwt.sign(
     { id: customer.id, role: customer.role },
     process.env.JWT_SECRET,

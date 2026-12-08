@@ -16,6 +16,7 @@ const statusColors = {
   cancelled: 'gray',
 };
 
+// The parent supplies both the parcel fields and the callback for cancellation.
 export default function ParcelCard({
   trackingId, destinationCity, weightKg, serviceType, status, charge, onCancel, cancelling,
 }) {

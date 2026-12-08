@@ -5,6 +5,7 @@ const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
 
 const router = express.Router();
+// Keep the full hub list in one cache entry that expires after 60 seconds.
 const cache = new NodeCache({ stdTTL: 60 });
 const key = 'hubs:all';
 let cacheVersion = 0;
@@ -12,6 +13,7 @@ let cacheVersion = 0;
 router.get('/', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   const cached = cache.get(key);
+  // A HIT returns the saved list, and a MISS reads and caches it from MongoDB.
   if (cached !== undefined) {
     return res.set('X-Cache', 'HIT').json({ success: true, hubs: cached });
   }
@@ -30,7 +32,7 @@ router.patch('/:id', authGuard, authorize('agent'), async (req, res) => {
   );
   if (!hub) return res.status(404).json({ success: false, message: 'Hub not found' });
 
-  // A GET already in progress must not repopulate the invalidated cache.
+  // Invalidate after a successful toggle and prevent older reads from refilling the cache.
   cacheVersion += 1;
   cache.del(key);
   res.json({ success: true, hub });

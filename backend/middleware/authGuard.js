@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');// loads jsonwebtoken package
 
 module.exports = function authGuard(req, res, next) {
   const match = /^Bearer (\S+)$/i.exec(req.get('Authorization') || '');
@@ -7,6 +7,7 @@ module.exports = function authGuard(req, res, next) {
   }
 
   try {
+    // Verify the signature and expiration before trusting the account ID and role.
     const { id, role } = jwt.verify(match[1], process.env.JWT_SECRET, {
       algorithms: ['HS256'],
     });

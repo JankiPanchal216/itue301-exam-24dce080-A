@@ -9,6 +9,7 @@ export default function BookParcelPage() {
   const [hubs, setHubs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hubError, setHubError] = useState('');
+  // These state values control what appears in the booking form fields.
   const [originHubId, setOriginHubId] = useState('');
   const [destinationCity, setDestinationCity] = useState('');
   const [weight, setWeight] = useState('');
@@ -19,11 +20,13 @@ export default function BookParcelPage() {
 
   const weightKg = Number(weight);
   const validWeight = weightKg >= 0.1 && weightKg <= 30;
+  // Derive the estimate during each render from weight and service type.
   const estimate = validWeight
     ? Math.round((50 + 20 * weightKg) * (serviceType === 'express' ? 1.5 : 1))
     : null;
 
   useEffect(() => {
+    // Fetch the hub list on entry and cancel the request when the page closes.
     const controller = new AbortController();
     api('/hubs', { signal: controller.signal })
       .then(data => setHubs(data.hubs))
@@ -42,6 +45,7 @@ export default function BookParcelPage() {
     setError('');
     setTrackingId('');
     try {
+      // Send the form values and display the tracking ID returned by Express.
       const { parcel } = await api('/parcels', {
         token, method: 'POST', body: { originHubId, destinationCity, weightKg, serviceType },
       });
