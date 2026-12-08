@@ -1,0 +1,15 @@
+Chrome DevTools Protocol trace of the production bundle
+Throttle: 400 ms latency, 50,000 B/s download and upload, browser cache disabled.
+The test intercepts agent authentication. Chrome downloads the actual production JavaScript.
+
+Initial login page | GET | /
+Initial login page | GET | /assets/index-BSIpsALR.js
+Initial login page | GET | /assets/index-BSgIYFh7.css
+Initial login page | GET | /favicon.ico
+Agent sign-in and navigation to /agent | OPTIONS | /api/v1/auth/login
+Agent sign-in and navigation to /agent | POST | /api/v1/auth/login
+Agent sign-in and navigation to /agent | GET | /assets/AgentPanel-BL6-w7mJ.js
+Agent sign-in and navigation to /agent | GET | /favicon.ico
+
+AgentPanel chunk requests before opening /agent: 0
+AgentPanel chunk requests after opening /agent: 1 (HTTP 200)

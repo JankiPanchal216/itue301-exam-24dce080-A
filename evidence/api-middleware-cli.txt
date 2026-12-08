@@ -1,0 +1,12 @@
+[GET] [/api/v1/parcels/my] [401] [13.60 ms]
+[GET] [/api/v1/parcels/my] [401] [2.43 ms]
+[GET] [/api/v1/parcels/my] [401] [3.79 ms]
+[PATCH] [/api/v1/hubs/111111111111111111111111] [403] [2.82 ms]
+[PATCH] [/api/v1/parcels/111111111111111111111111/status] [403] [1.93 ms]
+[GET] [/api/v1/parcels/my] [403] [1.21 ms]
+[POST] [/api/v1/auth/register] [400] [41.56 ms]
+[POST] [/api/v1/parcels] [400] [2.89 ms]
+[PATCH] [/api/v1/hubs/invalid] [400] [14.00 ms]
+[PATCH] [/api/v1/parcels/invalid/cancel] [400] [4.36 ms]
+[GET] [/api/v1/parcels/unknown] [404] [0.96 ms]
+Passed 11 HTTP checks without a database, plus physical collection name, index, and schema assertions.
